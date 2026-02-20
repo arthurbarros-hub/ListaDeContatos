@@ -1,0 +1,103 @@
+html, body {
+    height: 100%;
+}
+
+body {
+    background-color: gray;
+    margin: 0;
+    padding: 0;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main-title {
+    color: #385555;
+}
+
+.list-wrapper {
+    background-color: rgb(195, 186, 186);
+    width: 90%;
+    max-width: 500px;
+    max-height: 400px;
+    overflow: auto;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 5);
+}
+.list-item-imagem img {
+    border-radius: 70px;
+}
+   .list-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    /* Cria uma borda transparente por padrão para não "pular" quando aparecer */
+    border-left: 5px solid transparent; 
+    list-style: none;
+}
+.list-item__content {
+    margin-left: 15px;
+    gap: 15px; /* espaço entre os elementos */ 
+    flex: 1;
+}
+.list-item__action {
+    margin-bottom: 20px;
+}
+.list-item:hover {
+    background-color: #f9f9f9;
+    box-shadow: inset 4px 0px 0px 0px aqua; /* Adiciona uma bordinha interna da cor do seu fundo */
+    transform: scale(1.01); /* Aumenta o tamanho do bloco em 1% */
+}
+.list-item__email { /*email de cada contado */
+    opacity: 0;            /* Deixa invisível */
+    max-height: 0;         /* "Encolhe" a altura para não ocupar espaço */
+    overflow: hidden;      /* Garante que o texto sumido não apareça */
+    transition: all 0.3s ease; /* Faz o efeito de aparecer ser suave */
+    color: #666;
+    font-size: 0.9rem;
+}
+.list-item:hover /* <- hover é a pseudo-classe */ .list-item__email { /*"Quando o mouse estiver em cima (:hover) do item da lista (.list-item), mude o estilo do e-mail (.list-item__email) que está lá dentro." */
+    opacity: 1;            /* Torna visível */
+    max-height: 50px;      /* Dá espaço para o texto aparecer */
+    margin-top: 4px;       /* Adiciona um espacinho entre nome e e-mail */
+}
+/* 1. Contato - Tom Salmão Suave */
+.list-item:nth-child(1):hover { /* Agora, definimos qual cor cada linha terá quando o mouse estiver em cima (:hover). O :nth-child(1) seleciona o primeiro contato, o (2) o segundo, e assim por diante: */
+    border-left-color: #ffb3ba;
+    background-color: #fff5f6;
+}
+
+/* 2. Contato - Tom Pêssego */
+.list-item:nth-child(2):hover {
+    border-left-color: #ffdfba;
+    background-color: #fffaf2;
+}
+
+/* 3. Contato - Tom Amarelo Creme */
+.list-item:nth-child(3):hover {
+    border-left-color: #ffffba;
+    background-color: #fffff2;
+}
+
+/* 4. Contato - Tom Verde Menta */
+.list-item:nth-child(4):hover {
+    border-left-color: #baffc9;
+    background-color: #f2fff5;
+}
+
+/* 5. Contato - Tom Azul Céu */
+.list-item:nth-child(5):hover {
+    border-left-color: #bae1ff;
+    background-color: #f2f9ff;
+}
+
+/* 6. Contato - Tom Lavanda */
+.list-item:nth-child(6):hover {
+    border-left-color: #d1baff;
+    background-color: #f7f2ff;
+}
